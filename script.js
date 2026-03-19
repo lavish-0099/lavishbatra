@@ -1,14 +1,10 @@
-
 const cursor = document.querySelector('.cursor');
-
 document.addEventListener('mousemove', e => {
     cursor.style.left = e.clientX + 'px';
     cursor.style.top = e.clientY + 'px';
 });
 
-
-const interactives = document.querySelectorAll('a, .project-card, .btn-contact, .nav-pill, .experience-card');
-
+const interactives = document.querySelectorAll('a, .project-card, .btn-contact, .nav-pill, .experience-card, .stat-card');
 interactives.forEach(el => {
     el.addEventListener('mouseenter', () => {
         cursor.style.transform = 'scale(2.5)';
@@ -25,14 +21,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-            const headerOffset = 100;
+            const headerOffset = 120;
             const elementPosition = target.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: "smooth"
-            });
+            window.scrollTo({ top: offsetPosition, behavior: "smooth" });
         }
     });
 });
